@@ -1,0 +1,284 @@
+/* ==========================================================================
+   GLOBAL & CORE LAYOUT STYLES
+   ========================================================================== */
+:root {
+  --brand-primary: #0F6E56;
+  --brand-hover: #1D9E75;
+  --brand-emerald: #10b981;
+  --dark-bg: #04342C;
+  --dark-bg-lighter: #064439;
+  --white: #ffffff;
+  --gold: #D4AF37;
+  --gold-light: #F4C430;
+  --gold-warm: #EF9F27;
+  --text-dark: #1a2b27;
+  --text-body: #334b44;
+  --text-muted: #55726b;
+  --bg-surface: #fafcfb;
+  --bg-cream: #f7faf9;
+  --border-light: #e2ece9;
+  --border-subtle: #d3e4df;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-brand: 0 12px 32px rgba(15, 110, 86, 0.15);
+  --shadow-gold: 0 12px 32px rgba(212, 175, 55, 0.2);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+}
+
+/* ==========================================================================
+   GLASS CARD SYSTEM
+   Frosted-glass surface utilities with specular borders & inner glows
+   ========================================================================== */
+
+/* ── Light Glass (for use over dark or gradient backgrounds) ── */
+.glass-card {
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-light);
+  border-top: 1px solid var(--glass-border-specular);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-inner-glow), var(--shadow-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-light-hover);
+  box-shadow: var(--glass-inner-glow), var(--shadow-xl);
+  transform: translateY(-4px);
+}
+
+/* ── Dark Emerald Glass ── */
+.glass-card--dark {
+  background: var(--glass-bg-dark);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-dark);
+  border-top: 1px solid var(--glass-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-inner-glow-dark), var(--shadow-md);
+  color: var(--white);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card--dark:hover {
+  background: var(--glass-bg-dark-hover);
+  box-shadow: var(--glass-inner-glow-dark), var(--shadow-xl);
+}
+
+/* ── Gold-tinted Glass (rewards, premium sections) ── */
+.glass-card--gold {
+  background: var(--glass-bg-gold);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-gold);
+  border-top: 1px solid rgba(239, 159, 39, 0.45);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-inner-glow-gold), var(--shadow-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card--gold:hover {
+  background: rgba(212, 175, 55, 0.18);
+  box-shadow: var(--glass-inner-glow-gold), var(--shadow-gold);
+}
+
+/* ── Subtle Glass (cards on white/light sections — lightest frost) ── */
+.glass-card--subtle {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-top: 1px solid var(--glass-border-specular);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-inner-glow), 0 4px 16px rgba(4, 52, 44, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card--subtle:hover {
+  background: var(--glass-bg-subtle-hover);
+  box-shadow: var(--glass-inner-glow), 0 8px 24px rgba(4, 52, 44, 0.10);
+  transform: translateY(-4px);
+}
+
+/* ── Glow modifier ── */
+.glass-card--glow {
+  box-shadow: var(--glass-inner-glow), 0 0 40px rgba(15, 110, 86, 0.15);
+}
+
+/* ── @supports fallback for browsers without backdrop-filter ── */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-card,
+  .glass-card--subtle {
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .glass-card--dark {
+    background: rgba(4, 52, 44, 0.95);
+  }
+  .glass-card--gold {
+    background: rgba(212, 175, 55, 0.15);
+  }
+}
+
+/* ==========================================================================
+   GLASS MESH BACKGROUND
+   Animated gradient orbs behind sections — gives glass surfaces
+   something to blur against for the premium frosted effect
+   ========================================================================== */
+.glass-mesh-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-mesh-bg::before,
+.glass-mesh-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+/* Primary emerald orb — top-left */
+.glass-mesh-bg::before {
+  width: 50vw;
+  height: 50vw;
+  max-width: 600px;
+  max-height: 600px;
+  top: -10%;
+  left: -5%;
+  background: radial-gradient(circle, rgba(29, 158, 117, 0.12) 0%, rgba(16, 185, 129, 0.06) 40%, transparent 70%);
+  animation: glass-orb-drift-1 18s ease-in-out infinite alternate;
+}
+
+/* Secondary gold orb — bottom-right */
+.glass-mesh-bg::after {
+  width: 40vw;
+  height: 40vw;
+  max-width: 480px;
+  max-height: 480px;
+  bottom: -8%;
+  right: -3%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(239, 159, 39, 0.04) 40%, transparent 70%);
+  animation: glass-orb-drift-2 22s ease-in-out infinite alternate;
+}
+
+/* Dark section variant — brighter orbs for contrast */
+.glass-mesh-bg--dark::before {
+  background: radial-gradient(circle, rgba(29, 158, 117, 0.20) 0%, rgba(16, 185, 129, 0.10) 40%, transparent 70%);
+}
+
+.glass-mesh-bg--dark::after {
+  background: radial-gradient(circle, rgba(239, 159, 39, 0.12) 0%, rgba(212, 175, 55, 0.06) 40%, transparent 70%);
+}
+
+/* Ensure content sits above the orbs */
+.glass-mesh-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes glass-orb-drift-1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(3%, 5%) scale(1.05); }
+  100% { transform: translate(-2%, 3%) scale(0.97); }
+}
+
+@keyframes glass-orb-drift-2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-4%, -3%) scale(1.03); }
+  100% { transform: translate(2%, -5%) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-mesh-bg::before,
+  .glass-mesh-bg::after {
+    animation: none;
+  }
+}
+
+/* Section container */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+/* Section headers */
+.section-kicker {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--brand-primary);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--dark-bg);
+  margin: 0 0 1rem 0;
+  line-height: 1.15;
+}
+
+.section-subtext {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 640px;
+}
+
+/* Page container */
+.page {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section-heading {
+    font-size: 2rem;
+  }
+  
+  .section-subtext {
+    font-size: 1rem;
+  }
+  
+  .section-padding {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-heading {
+    font-size: 1.75rem;
+  }
+}

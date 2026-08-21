@@ -1,0 +1,320 @@
+/* About.css */
+:root {
+  --dark-emerald: #04342C;
+  --teal: #0F6E56;
+  --brand-hover: #1D9E75;
+  --gold: #D4AF37;
+  --surface: #fafcfb;
+  --muted-text: #55726b;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+.about-page {
+  font-family: var(--font-body);
+  color: var(--dark-emerald);
+  background-color: var(--surface);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: var(--dark-emerald);
+  margin: 0;
+}
+
+/* Section 1: Hero */
+.about-hero {
+  background-color: var(--dark-emerald);
+  color: #ffffff;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.about-hero__title {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  margin-bottom: 24px;
+}
+
+.about-hero__subtext {
+  font-size: 1.25rem;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.about-hero__trust-badges {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.9375rem;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.divider {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Section 2: Vision & Mission */
+.vision-mission-section {
+  padding: 100px 0;
+  margin-top: -60px; /* Overlap with hero slightly */
+}
+
+.vision-mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.vision-card, .mission-card {
+  border-left: 4px solid var(--teal) !important; /* using important just to override default glasscard if needed */
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid rgba(255,255,255,0.45);
+  border-top: 1px solid var(--glass-border-specular);
+  box-shadow: var(--glass-inner-glow), 0 4px 16px rgba(4,52,44,0.06);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card-icon-wrapper {
+  color: var(--teal);
+  background: rgba(15, 110, 86, 0.1);
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin: 0;
+}
+
+.card-desc {
+  font-size: 1.125rem;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+/* Section 3: Leadership */
+.leadership-section {
+  background-color: rgba(15, 110, 86, 0.03);
+  padding: 100px 0;
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.leader-card {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid rgba(255,255,255,0.45);
+  border-top: 1px solid var(--glass-border-specular);
+  box-shadow: var(--glass-inner-glow), 0 4px 16px rgba(4,52,44,0.06);
+  padding: 48px 32px;
+  border-radius: 16px;
+  text-align: center;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+
+.leader-card:hover {
+  background: var(--glass-bg-subtle-hover);
+  box-shadow: var(--glass-inner-glow), 0 8px 24px rgba(4,52,44,0.12);
+  transform: translateY(-4px);
+}
+
+.leader-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0f5f4, #e2ebe9);
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid rgba(15, 110, 86, 0.1);
+}
+
+.placeholder-icon {
+  color: var(--muted-text);
+  opacity: 0.5;
+}
+
+.leader-name {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: var(--dark-emerald);
+}
+
+.leader-title {
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 16px;
+}
+
+.leader-creds {
+  font-size: 0.9375rem;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+/* Section 4: Documents */
+.documents-section {
+  padding: 100px 0;
+}
+
+.documents-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.document-card {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid rgba(255,255,255,0.45);
+  border-top: 1px solid var(--glass-border-specular);
+  box-shadow: var(--glass-inner-glow), 0 4px 16px rgba(4,52,44,0.06);
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.document-card:hover {
+  background: var(--glass-bg-subtle-hover);
+  border-color: var(--teal);
+  box-shadow: var(--glass-inner-glow), 0 8px 24px rgba(15, 110, 86, 0.15);
+  transform: translateY(-4px);
+}
+
+.doc-icon {
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.doc-title {
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.doc-status {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Section 5: CTA */
+.about-cta-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f8fbfb, #e6f0ee);
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+}
+
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.whatsapp-btn {
+  background-color: #25D366;
+  color: #ffffff;
+  padding: 16px 32px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+  background-color: #128C7E;
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background-color: transparent;
+  color: var(--dark-emerald);
+  border: 2px solid var(--dark-emerald);
+  padding: 16px 32px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+  background-color: rgba(4, 52, 44, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .leadership-grid, .documents-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .vision-mission-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .about-hero__title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .leadership-grid, .documents-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .vision-card, .mission-card {
+    padding: 32px 24px;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+  }
+}
