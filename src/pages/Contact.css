@@ -29,10 +29,34 @@
 
 /* Section 1 — Page Hero */
 .contact-hero {
-  background: linear-gradient(135deg, var(--color-emerald, #04342C) 0%, var(--brand-primary, #0F6E56) 100%);
+  /* Transparent — fixed video layer shows through */
+  background: transparent;
   padding: 100px 20px 80px;
   text-align: center;
   color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Semi-transparent overlay preserves legibility over video */
+.contact-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 52, 44, 0.50) 0%,
+    rgba(4, 52, 44, 0.30) 50%,
+    rgba(4, 52, 44, 0.55) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Lift all direct children above the ::before overlay */
+.contact-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-hero h1 {

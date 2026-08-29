@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
-  Droplets, Heart, Bone, Smile, Shield, Activity, 
+  Heart, Bone, Smile, Shield, Activity, 
   Sparkles, HeartPulse, Brain, Award, Gem, ThumbsUp 
 } from 'lucide-react';
 import { AnimatedSection, StaggerContainer, StaggerItem, GlassCard } from '../components/ui/AnimatedComponents';
@@ -21,9 +21,16 @@ const Product = () => {
             </h2>
             
             <div className="product-hero__image-wrapper">
-              <div className="product-hero__image-placeholder">
-                <Droplets size={64} className="product-hero__icon" />
-                <span>Product Image</span>
+              <div className="product-hero__video-container glass-card">
+                <video
+                  className="product-hero__video"
+                  src="/showcase.webm"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                />
               </div>
             </div>
 

@@ -136,13 +136,29 @@
 .hero-section {
   position: relative;
   min-height: 100vh;
-  background: linear-gradient(135deg, #04342C 0%, #064439 40%, #0a5447 100%);
+  /* Background is transparent — the fixed PersistentVideoHero layer shows through */
+  background: transparent;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding-top: 80px; /* Space for navbar */
   overflow: hidden;
   color: #fff;
+}
+
+/* In-page gradient overlay — preserves text contrast without blocking the video */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 52, 44, 0.40) 0%,
+    rgba(4, 52, 44, 0.20) 50%,
+    rgba(4, 52, 44, 0.55) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
 }
 
 .hero-glow {

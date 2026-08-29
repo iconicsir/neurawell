@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppBubble from './components/WhatsAppBubble';
+import PersistentVideoHero from './components/PersistentVideoHero';
 import Home from './pages/Home';
 import About from './pages/About';
 import Product from './pages/Product';
@@ -56,6 +57,8 @@ function App() {
   return (
     <Router>
       <div className="app-container">
+        {/* Persistent video layer — mounted once, never unmounts, survives all route changes */}
+        <PersistentVideoHero />
         <ScrollToTop />
         <Navbar />
         <main className="main-content">

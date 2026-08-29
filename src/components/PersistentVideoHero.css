@@ -1,0 +1,105 @@
+/* ==========================================================================
+   PERSISTENT VIDEO HERO
+   Fixed full-screen video layer that lives beneath all page content.
+   Never unmounts — survives all React Router navigations.
+   ========================================================================== */
+
+.persistent-video-hero {
+  position: fixed;
+  inset: 0; /* top: 0; right: 0; bottom: 0; left: 0 */
+  z-index: 0;
+  pointer-events: none; /* Clicks pass through to page content */
+  overflow: hidden;
+  /* GPU compositing layer — prevents repaints during page scroll */
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* ── Video element ── */
+.persistent-video-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  /* Slight upscale so video always bleeds to edges on any viewport */
+  transform: scale(1.04);
+  will-change: transform;
+}
+
+/* ── Gradient overlay ── */
+/*
+   Sits between the video and page content.
+   The linear-gradient direction is top→bottom:
+   - More opaque at the very top (navbar area + hero headline zone)
+   - Lighter through the mid-viewport
+   - More opaque again at the bottom (where hero fades into next section)
+   This shape flatters both dark and light content pages.
+*/
+.persistent-video-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(4, 52, 44, 0.90) 0%,
+    rgba(6, 68, 57, 0.78) 35%,
+    rgba(10, 84, 71, 0.68) 65%,
+    rgba(4, 52, 44, 0.88) 100%
+  );
+  /* Smooth transition when route changes alter the opacity */
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Route-specific overlay densities ── */
+
+/* Home, About, Contact — full cinematic dark */
+.persistent-video-hero__overlay--dark {
+  opacity: 1;
+}
+
+/* Product, Rewards — slightly lighter, shows more of the video vibrancy */
+.persistent-video-hero__overlay--medium {
+  opacity: 0.75;
+}
+
+/* BusinessPlan — heavier, keeps attention on content tables */
+.persistent-video-hero__overlay--heavy {
+  opacity: 1;
+  background: linear-gradient(
+    160deg,
+    rgba(4, 52, 44, 0.95) 0%,
+    rgba(4, 52, 44, 0.92) 50%,
+    rgba(4, 52, 44, 0.95) 100%
+  );
+}
+
+/* ==========================================================================
+   ACCESSIBILITY — Reduced Motion
+   Users who have requested reduced motion should not see a playing video.
+   We hide the video and let the overlay gradient stand as the background.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .persistent-video-hero__video {
+    display: none;
+  }
+
+  /* Override to a fully solid brand color when video is hidden */
+  .persistent-video-hero__overlay,
+  .persistent-video-hero__overlay--dark,
+  .persistent-video-hero__overlay--medium,
+  .persistent-video-hero__overlay--heavy {
+    opacity: 1;
+    background: #04342C;
+  }
+}
+
+/* ==========================================================================
+   MOBILE PERFORMANCE
+   On smaller viewports, ensure the video stays contained properly.
+   ========================================================================== */
+@media (max-width: 768px) {
+  .persistent-video-hero__video {
+    object-position: center top; /* Bias toward the top of the frame on mobile */
+  }
+}
